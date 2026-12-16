@@ -2987,5 +2987,8 @@
   "Asset {id}": "Aset {id}",
   "Score {score}": "Skor {score}",
   "Hint written": "Petunjuk ditulis",
-  "In shadow mode nothing acts on these.": "Dalam mode bayangan, tidak ada tindakan yang diambil terhadap ini."
+  "In shadow mode nothing acts on these.": "Dalam mode bayangan, tidak ada tindakan yang diambil terhadap ini.",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "Minimal {count}/{min} karakter. Sebutkan target (URL, host, atau IP) dan apa yang dianggap berhasil.",
+  "No AI model is configured, so this task cannot run.": "Belum ada model AI yang dikonfigurasi, jadi tugas ini tidak dapat berjalan.",
+  "Add a model profile in System → LLM": "Tambahkan profil model di Sistem → LLM"
 }

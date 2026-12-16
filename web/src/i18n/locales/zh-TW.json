@@ -2987,5 +2987,8 @@
   "Asset {id}": "資產 {id}",
   "Score {score}": "得分 {score}",
   "Hint written": "已寫入提示",
-  "In shadow mode nothing acts on these.": "影子模式下，不會依據這些訊號採取任何行動。"
+  "In shadow mode nothing acts on these.": "影子模式下，不會依據這些訊號採取任何行動。",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "至少 {count}/{min} 個字元。請寫明目標（URL、主機或 IP）以及成功的判定標準。",
+  "No AI model is configured, so this task cannot run.": "未設定 AI 模型，此任務無法執行。",
+  "Add a model profile in System → LLM": "在 系統 → LLM 中新增模型設定"
 }
