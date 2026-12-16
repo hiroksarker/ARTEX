@@ -2987,5 +2987,6 @@
   "Asset {id}": "資產 {id}",
   "Score {score}": "得分 {score}",
   "Hint written": "已寫入提示",
-  "In shadow mode nothing acts on these.": "影子模式下，不會依據這些訊號採取任何行動。"
+  "In shadow mode nothing acts on these.": "影子模式下，不會依據這些訊號採取任何行動。",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "至少 {count}/{min} 個字元。請寫明目標（URL、主機或 IP）以及成功的判定標準。"
 }

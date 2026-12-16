@@ -155,6 +155,12 @@ import { createTaskSheetReducer, initialCreateTaskSheetState } from "./_state/cr
 import { initialTaskArchivesPanelState, taskArchivesPanelReducer } from "./_state/task-archives-panel.reducer";
 import { bulkControlling, initTasksPageState, moveTaskCategory, tasksPageReducer } from "./_state/tasks-page.reducer";
 
+// Mirrors server/goal_gate.go: the server measures the trimmed goal in bytes and
+// waives the floor for goals carrying the literal [targetless] marker.
+const GOAL_MIN_LENGTH = 80;
+const goalLength = (goal: string) => new TextEncoder().encode(goal.trim()).length;
+const goalTooShort = (goal: string) => !goal.includes("[targetless]") && goalLength(goal) < GOAL_MIN_LENGTH;
+
 // POLL_MS is the task-list refresh interval. Task state moves on the server (planner /
 // worker), so the list has to be pulled; 10s is plenty for status / progress / token changes.
 const POLL_MS = 10_000;
@@ -3255,6 +3261,15 @@ function CreateTaskSheet({
       toast.error(t("Please fill in the description and goal"));
       return;
     }
+    if (goalTooShort(goal)) {
+      toast.error(
+        t("{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.", {
+          count: goalLength(goal),
+          min: GOAL_MIN_LENGTH,
+        }),
+      );
+      return;
+    }
     if (sourceTaskIDs.length > MAX_SOURCE_TASKS) {
       toast.error(t("Link up to {count} source tasks", { count: MAX_SOURCE_TASKS }));
       return;
@@ -3424,8 +3439,23 @@ function CreateTaskSheet({
                   "Target and desired result, e.g. find and document unauthorized access to user records on app.example.com",
                 )}
                 value={goal}
+                aria-describedby="goal-hint"
                 onChange={(e) => dispatch({ type: "formFieldChanged", patch: { goal: e.target.value } })}
               />
+              <span
+                id="goal-hint"
+                className={cn(
+                  "text-xs",
+                  goalTooShort(goal) && goal.trim() !== ""
+                    ? "text-amber-600 dark:text-amber-400"
+                    : "text-muted-foreground",
+                )}
+              >
+                {t("{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.", {
+                  count: goalLength(goal),
+                  min: GOAL_MIN_LENGTH,
+                })}
+              </span>
             </div>
             <Field>
               <FieldLabel htmlFor="source-tasks">{t("Linked tasks")}</FieldLabel>

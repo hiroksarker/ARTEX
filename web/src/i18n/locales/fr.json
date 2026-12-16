@@ -2987,5 +2987,6 @@
   "Asset {id}": "Actif {id}",
   "Score {score}": "Score {score}",
   "Hint written": "Indication écrite",
-  "In shadow mode nothing acts on these.": "En mode observation, rien n'agit sur ces signaux."
+  "In shadow mode nothing acts on these.": "En mode observation, rien n'agit sur ces signaux.",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "{count}/{min} caractères minimum. Indiquez la cible (URL, hôte ou IP) et ce qui constitue un succès."
 }

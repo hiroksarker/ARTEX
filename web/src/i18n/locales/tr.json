@@ -2987,5 +2987,6 @@
   "Asset {id}": "Varlık {id}",
   "Score {score}": "Skor {score}",
   "Hint written": "İpucu yazıldı",
-  "In shadow mode nothing acts on these.": "Gölge modunda bunlara göre hiçbir işlem yapılmaz."
+  "In shadow mode nothing acts on these.": "Gölge modunda bunlara göre hiçbir işlem yapılmaz.",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "En az {count}/{min} karakter. Hedefi (URL, ana makine veya IP) ve neyin başarı sayılacağını belirtin."
 }

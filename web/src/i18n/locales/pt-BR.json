@@ -2987,5 +2987,6 @@
   "Asset {id}": "Ativo {id}",
   "Score {score}": "Pontuação {score}",
   "Hint written": "Dica gravada",
-  "In shadow mode nothing acts on these.": "No modo sombra, nada age sobre estes sinais."
+  "In shadow mode nothing acts on these.": "No modo sombra, nada age sobre estes sinais.",
+  "{count}/{min} characters minimum. Name the target (URL, host or IP) and what counts as success.": "Mínimo de {count}/{min} caracteres. Informe o alvo (URL, host ou IP) e o que conta como sucesso."
 }
