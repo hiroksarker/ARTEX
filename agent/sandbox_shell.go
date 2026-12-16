@@ -125,6 +125,13 @@ func exactSessionTarget(sid string) string { return "=" + sid }
 // exactPaneTarget returns tmux's exact-match session-pane selector ("=s1:").
 func exactPaneTarget(sid string) string { return "=" + sid + ":" }
 
+// sandboxTmuxFieldSep separates fields in tmux -F / display-message formats.
+// It must be printable: tmux 3.4 and later replace control characters such as
+// a tab in format output with '_', which broke tab-separated parsing. Session
+// IDs and pane_dead / pane_dead_status never contain '|', and the free-form
+// pane_current_command is always the last field, split with SplitN.
+const sandboxTmuxFieldSep = "|"
+
 func sandboxShellContext(ctx context.Context) (SandboxRunInfo, string, error) {
 	if actool.InteractiveShellDisabled() {
 		return SandboxRunInfo{}, "", errors.New("interactive shell is globally disabled (AGENT_CORE_DISABLE_INTERACTIVE_SHELL)")
@@ -244,7 +251,7 @@ func hasSandboxTmuxSession(ctx context.Context, sock, sid string, tc *actool.Too
 
 func listSandboxTmuxSessions(ctx context.Context, sock string, tc *actool.ToolContext) ([]sandboxTmuxSession, error) {
 	resp, err := sandboxShellExec(ctx, []string{
-		"tmux", "-S", sock, "list-sessions", "-F", "#{session_name}\t#{pane_dead}\t#{pane_current_command}",
+		"tmux", "-S", sock, "list-sessions", "-F", "#{session_name}" + sandboxTmuxFieldSep + "#{pane_dead}" + sandboxTmuxFieldSep + "#{pane_current_command}",
 	}, tc, 5000)
 	if err != nil {
 		return nil, err
@@ -262,7 +269,7 @@ func listSandboxTmuxSessions(ctx context.Context, sock string, tc *actool.ToolCo
 		if line == "" {
 			continue
 		}
-		parts := strings.SplitN(line, "\t", 3)
+		parts := strings.SplitN(line, sandboxTmuxFieldSep, 3)
 		sid := parts[0]
 		if !validSandboxSessionID(sid) {
 			continue
@@ -290,7 +297,7 @@ func captureSandboxTmuxPane(ctx context.Context, sock, sid string, tc *actool.To
 		return "", false, nil, false, fmt.Errorf("session not found: %s", sid)
 	}
 	stResp, err := sandboxShellExec(ctx, []string{
-		"tmux", "-S", sock, "display-message", "-p", "-t", exactPaneTarget(sid), "#{pane_dead}\t#{pane_dead_status}",
+		"tmux", "-S", sock, "display-message", "-p", "-t", exactPaneTarget(sid), "#{pane_dead}" + sandboxTmuxFieldSep + "#{pane_dead_status}",
 	}, tc, 5000)
 	if err != nil {
 		return "", false, nil, false, err
@@ -298,7 +305,7 @@ func captureSandboxTmuxPane(ctx context.Context, sock, sid string, tc *actool.To
 	if stResp.ExitCode != 0 || strings.TrimSpace(stResp.Stdout) == "" {
 		return "", false, nil, false, fmt.Errorf("session not found: %s", sid)
 	}
-	parts := strings.SplitN(strings.TrimSpace(stResp.Stdout), "\t", 2)
+	parts := strings.SplitN(strings.TrimSpace(stResp.Stdout), sandboxTmuxFieldSep, 2)
 	dead := len(parts) > 0 && parts[0] == "1"
 	running = !dead
 	if dead && len(parts) > 1 && parts[1] != "" {
