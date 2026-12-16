@@ -2987,5 +2987,7 @@
   "Asset {id}": "Tài sản {id}",
   "Score {score}": "Điểm {score}",
   "Hint written": "Đã ghi gợi ý",
-  "In shadow mode nothing acts on these.": "Ở chế độ chỉ quan sát, không có gì hành động dựa trên các tín hiệu này."
+  "In shadow mode nothing acts on these.": "Ở chế độ chỉ quan sát, không có gì hành động dựa trên các tín hiệu này.",
+  "No AI model is configured, so this task cannot run.": "Chưa cấu hình mô hình AI nào nên tác vụ này không thể chạy.",
+  "Add a model profile in System → LLM": "Thêm hồ sơ mô hình trong Hệ thống → LLM"
 }

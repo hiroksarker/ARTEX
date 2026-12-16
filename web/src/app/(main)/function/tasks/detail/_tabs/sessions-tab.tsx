@@ -1603,6 +1603,17 @@ export function SessionsTab({
           }
         >
           <div className="flex min-h-0 flex-1 min-w-0 flex-col overflow-hidden rounded-lg border bg-card">
+            {activeResolution && !activeResolution.available && (
+              <div
+                role="alert"
+                className="border-b border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 sm:px-4 dark:text-amber-300"
+              >
+                {t("No AI model is configured, so this task cannot run.")}{" "}
+                <Link href="/system/llm" className="font-medium underline underline-offset-2">
+                  {t("Add a model profile in System → LLM")}
+                </Link>
+              </div>
+            )}
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 border-b px-3 py-2 sm:px-4 sm:py-2.5">
               {(() => {
                 const isWorker = active.role === "worker";

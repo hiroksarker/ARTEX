@@ -2987,5 +2987,7 @@
   "Asset {id}": "Ativo {id}",
   "Score {score}": "Pontuação {score}",
   "Hint written": "Dica gravada",
-  "In shadow mode nothing acts on these.": "No modo sombra, nada age sobre estes sinais."
+  "In shadow mode nothing acts on these.": "No modo sombra, nada age sobre estes sinais.",
+  "No AI model is configured, so this task cannot run.": "Nenhum modelo de IA está configurado, então esta tarefa não pode ser executada.",
+  "Add a model profile in System → LLM": "Adicione um perfil de modelo em Sistema → LLM"
 }

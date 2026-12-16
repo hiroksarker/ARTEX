@@ -2987,5 +2987,7 @@
   "Asset {id}": "资产 {id}",
   "Score {score}": "得分 {score}",
   "Hint written": "已写入提示",
-  "In shadow mode nothing acts on these.": "影子模式下，不会依据这些信号采取任何行动。"
+  "In shadow mode nothing acts on these.": "影子模式下，不会依据这些信号采取任何行动。",
+  "No AI model is configured, so this task cannot run.": "未配置 AI 模型，此任务无法运行。",
+  "Add a model profile in System → LLM": "在 系统 → LLM 中添加模型配置"
 }
